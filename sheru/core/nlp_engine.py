@@ -1,43 +1,58 @@
+# core/nlp_engine.py - COMPLETE REPLACEMENT
 def detect_intent(command):
-    command = command.lower()
+    command = command.lower().strip()
     
-    # 🖥️ Apps
-    if any(w in command for w in ["chrome", "browser", "internet", "google chrome"]):
-        return "open_chrome"
+    print(f"🔍 Debug: Analyzing '{command}'")  # Debug line
     
-    if any(w in command for w in ["youtube", "video", "gaana", "song", "music"]):
+    # ========== YOUTUBE COMMANDS ==========
+    if "open youtube" in command or "youtube khol" in command:
+        print("✅ Matched: open_youtube")
         return "open_youtube"
     
-    if any(w in command for w in ["code", "vs code", "visual studio"]):
-        return "open_vscode"
+    if "youtube" in command and "search" in command:
+        print("✅ Matched: youtube_search")
+        return "youtube_search"
     
-    # ⚙️ System
-    if any(w in command for w in ["shutdown", "band kar", "computer band"]):
-        return "shutdown"
+    # ========== BROWSER COMMANDS ==========
+    if "open chrome" in command or "chrome khol" in command:
+        print("✅ Matched: open_chrome")
+        return "open_chrome"
     
-    if any(w in command for w in ["restart", "reboot", "restart kar"]):
-        return "restart"
-    
-    # 🔊 Volume
-    if any(w in command for w in ["volume up", "awaz badhao", "increase volume", "tez karo"]):
-        return "volume_up"
-    
-    if any(w in command for w in ["volume down", "awaz kam", "decrease volume", "dheere karo"]):
-        return "volume_down"
-    
-    # 📸 Screenshot
-    if any(w in command for w in ["screenshot", "photo le", "screen capture", "snapshot"]):
-        return "screenshot"
-    
-    # 📂 Files
-    if "desktop" in command and "open" in command:
-        return "open_desktop"
-    
-    if "downloads" in command and "open" in command:
-        return "open_downloads"
-    
-    # 🌐 Google
-    if any(w in command for w in ["google", "search", "search karo"]):
+    if "open google" in command or "google khol" in command:
+        print("✅ Matched: open_google")
         return "open_google"
     
+    # ========== FILE COMMANDS ==========
+    if "open desktop" in command or "desktop khol" in command:
+        print("✅ Matched: open_desktop")
+        return "open_desktop"
+    
+    if "open downloads" in command or "downloads khol" in command:
+        print("✅ Matched: open_downloads")
+        return "open_downloads"
+    
+    # ========== SYSTEM COMMANDS ==========
+    if "volume up" in command or "awaz badhao" in command:
+        print("✅ Matched: volume_up")
+        return "volume_up"
+    
+    if "volume down" in command or "awaz kam" in command:
+        print("✅ Matched: volume_down")
+        return "volume_down"
+    
+    if "screenshot" in command:
+        print("✅ Matched: screenshot")
+        return "screenshot"
+    
+    if "shutdown" in command or "band kar" in command:
+        print("✅ Matched: shutdown")
+        return "shutdown"
+    
+    # ========== MEDIA COMMANDS ==========
+    if "play" in command and ("song" in command or "gaana" in command):
+        print("✅ Matched: play_song")
+        return "play_song"
+    
+    # ========== DEFAULT ==========
+    print("❌ No match, returning chat")
     return "chat"
