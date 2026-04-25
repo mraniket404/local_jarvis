@@ -1,0 +1,27 @@
+# .gitignore file create karo
+@"
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environment variables
+.env
+*.env
+
+# User data
+user_data.json
+screenshot.png
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# API keys
+*api_key*
+*secret*
+*password*
+"@ | Out-File -FilePath ".gitignore" -Encoding UTF8
